@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="row justify-content-center">
-    <div class="col-lg-7">
+    <div class="col-xl-10 col-xxl-9">
 
         @php
             $kategori = strtolower($estimasi->kategori_biaya);
@@ -26,51 +26,75 @@
                 'mahal' => 'bi-emoji-frown-fill',
                 default => 'bi-question',
             };
+            $inputPelanggan = $estimasi->detail_fuzzy['input_pelanggan'] ?? [];
         @endphp
 
-        <!-- Hasil Utama -->
-        <div class="card mb-4">
-            <div class="card-header py-3 text-center" style="background:var(--primary)">
-                <h4 class="mb-0 text-white"><i class="bi bi-check-circle me-2"></i>Hasil Estimasi</h4>
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow">Analisis selesai</span>
+                <h1 class="mt-1">Hasil estimasi servis</h1>
+                <p>Berikut ringkasan biaya dan visualisasi proses perhitungan Fuzzy Mamdani.</p>
             </div>
-            <div class="card-body text-center py-5">
-                <div class="{{ $textClass }}" style="font-size:3.5rem;font-weight:800;line-height:1">
+            <a href="{{ route('riwayat.index') }}" class="btn btn-outline-primary px-3 py-2">
+                <i class="bi bi-clock-history me-1"></i>Riwayat
+            </a>
+        </div>
+
+        <div class="card mb-4 overflow-hidden">
+            <div class="card-body text-center p-4 p-md-5">
+                <div class="eyebrow mb-2">Perkiraan biaya perbaikan</div>
+                <div class="result-price {{ $textClass }}">
                     {{ $estimasi->estimasi_biaya_formatted }}
                 </div>
                 <div class="mt-3">
-                    <span class="badge {{ $badgeClass }} fs-5 px-4 py-2 rounded-pill">
+                    <span class="badge {{ $badgeClass }} fs-6 px-4 py-2 rounded-pill">
                         <i class="bi {{ $iconClass }} me-2"></i>{{ $estimasi->kategori_biaya }}
                     </span>
                 </div>
-
-                <!-- Keterangan perkiraan (FR-12) -->
                 <div class="alert alert-perkiraan mt-4 mx-auto text-start" style="max-width:480px">
                     <i class="bi bi-info-circle me-2"></i>
-                    <strong>Perhatian:</strong> Hasil ini merupakan <strong>perkiraan</strong> berdasarkan data
-                    yang dimasukkan dan <strong>bukan harga pasti</strong> dari tempat servis.
+                    Hasil ini adalah <strong>perkiraan awal</strong> berdasarkan data yang dimasukkan, bukan harga final bengkel.
                 </div>
             </div>
         </div>
 
+        @include('estimasi._charts')
+        @include('estimasi._fuzzy_details')
+
         <!-- Data Input -->
         <div class="card mb-4">
-            <div class="card-header bg-light py-3">
-                <h6 class="mb-0 fw-semibold"><i class="bi bi-clipboard-data me-2"></i>Data yang Dimasukkan</h6>
+            <div class="card-header py-3 px-4">
+                <h2 class="section-title"><i class="bi bi-clipboard-data me-2"></i>Data yang dianalisis</h2>
             </div>
             <div class="card-body p-0">
+                <div class="table-responsive">
                 <table class="table mb-0">
                     <tbody>
                         <tr>
-                            <td class="ps-4 text-muted" width="50%">Tingkat Kerusakan</td>
-                            <td class="fw-semibold">{{ number_format($estimasi->tingkat_kerusakan, 1) }} / 100</td>
+                            <td class="ps-4 text-muted" width="50%">Frekuensi Keluhan</td>
+                            <td class="fw-semibold">
+                                @if(isset($inputPelanggan['frekuensi_keluhan']))
+                                    {{ $inputPelanggan['frekuensi_keluhan']['label'] }}
+                                    <span class="text-muted fw-normal">(nilai crisp {{ number_format($inputPelanggan['frekuensi_keluhan']['crisp'], 1) }}/10)</span>
+                                @else
+                                    Skor model lama: {{ number_format($estimasi->tingkat_kerusakan, 1) }}/100
+                                @endif
+                            </td>
                         </tr>
                         <tr>
                             <td class="ps-4 text-muted">Usia Laptop</td>
                             <td class="fw-semibold">{{ number_format($estimasi->usia_laptop, 1) }} tahun</td>
                         </tr>
                         <tr>
-                            <td class="ps-4 text-muted">Tingkat Kesulitan Perbaikan</td>
-                            <td class="fw-semibold">{{ number_format($estimasi->kesulitan_perbaikan, 1) }} / 10</td>
+                            <td class="ps-4 text-muted">Dampak Penggunaan</td>
+                            <td class="fw-semibold">
+                                @if(isset($inputPelanggan['dampak_penggunaan']))
+                                    {{ $inputPelanggan['dampak_penggunaan']['label'] }}
+                                    <span class="text-muted fw-normal">(nilai crisp {{ number_format($inputPelanggan['dampak_penggunaan']['crisp'], 1) }}/10)</span>
+                                @else
+                                    Skor model lama: {{ number_format($estimasi->kesulitan_perbaikan, 1) }}/10
+                                @endif
+                            </td>
                         </tr>
                         <tr>
                             <td class="ps-4 text-muted">Dihitung pada</td>
@@ -82,6 +106,7 @@
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
 
@@ -90,9 +115,11 @@
             <a href="{{ route('riwayat.show', $estimasi->id) }}" class="btn btn-outline-primary">
                 <i class="bi bi-search me-2"></i>Lihat Detail Fuzzy
             </a>
+            @unless(auth()->user()->isAdmin())
             <a href="{{ route('estimasi.form') }}" class="btn btn-primary">
                 <i class="bi bi-arrow-repeat me-2"></i>Estimasi Lagi
             </a>
+            @endunless
             <a href="{{ route('riwayat.index') }}" class="btn btn-outline-secondary">
                 <i class="bi bi-clock-history me-2"></i>Riwayat
             </a>

@@ -9,9 +9,13 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        $token = $request->attributes->get('session_token');
-        $jumlahEstimasi = EstimasiServis::where('session_token', $token)->count();
+        $user = $request->user();
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
 
-        return view('dashboard', compact('jumlahEstimasi'));
+        $jumlahEstimasi = EstimasiServis::where('user_id', $user->id)->count();
+
+        return view('dashboard', compact('jumlahEstimasi', 'user'));
     }
 }

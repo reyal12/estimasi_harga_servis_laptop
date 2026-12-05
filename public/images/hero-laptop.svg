@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="1200" height="960" font-family="'Plus Jakarta Sans','Inter','Segoe UI',Arial,sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B6F5"/><stop offset="1" stop-color="#1D5FCB"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14529F"/><stop offset="1" stop-color="#0B3A75"/></linearGradient></defs>
+<ellipse cx="300" cy="245" rx="270" ry="215" fill="#E3F0FD"/>
+<circle cx="520" cy="95" r="36" fill="#CFE3FA"/><circle cx="70" cy="400" r="26" fill="#CFE3FA"/>
+<ellipse cx="300" cy="392" rx="230" ry="16" fill="#0B3A75" opacity=".12"/>
+<!-- laptop -->
+<rect x="130" y="108" width="340" height="220" rx="18" fill="url(#lid)"/>
+<rect x="144" y="122" width="312" height="192" rx="9" fill="#F4F9FF"/>
+<rect x="144" y="122" width="312" height="26" rx="9" fill="#FFFFFF"/><rect x="144" y="140" width="312" height="8" fill="#FFFFFF"/>
+<circle cx="160" cy="135" r="4" fill="#7DD3FC"/><circle cx="174" cy="135" r="4" fill="#38B6F5"/><circle cx="188" cy="135" r="4" fill="#4ADE80"/>
+<rect x="212" y="130" width="120" height="10" rx="5" fill="#E3F0FD"/>
+<!-- estimasi card -->
+<rect x="158" y="160" width="130" height="86" rx="10" fill="url(#g)"/>
+<rect x="172" y="174" width="60" height="8" rx="4" fill="#BFE6FF"/>
+<rect x="172" y="192" width="98" height="16" rx="8" fill="#FFFFFF"/>
+<rect x="172" y="222" width="44" height="14" rx="7" fill="#4ADE80"/>
+<!-- chart card -->
+<rect x="298" y="160" width="146" height="86" rx="10" fill="#FFFFFF" stroke="#D5E6FA"/>
+<g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M310 190H322L344 230" stroke="#38B6F5"/><path d="M328 230L370 178L412 230" stroke="#2563C9"/><path d="M386 230L414 190H432" stroke="#38B6F5"/></g>
+<line x1="308" y1="232" x2="434" y2="232" stroke="#D5E6FA"/>
+<line x1="337" y1="170" x2="337" y2="232" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="3 3"/>
+<!-- rule rows -->
+<rect x="158" y="258" width="286" height="12" rx="6" fill="#E3F0FD"/><rect x="158" y="278" width="220" height="12" rx="6" fill="#E3F0FD"/><rect x="158" y="298" width="150" height="8" rx="4" fill="#E3F0FD"/>
+<!-- base -->
+<path d="M92 328H508L486 360Q482 366 474 366H126Q118 366 114 360Z" fill="#CFE0F5"/>
+<rect x="250" y="328" width="100" height="9" rx="4.5" fill="#9CC3EE"/>
+<!-- floating: price tag -->
+<g transform="rotate(-10 90 190)"><rect x="40" y="160" width="112" height="56" rx="14" fill="#FFFFFF" stroke="#D5E6FA" stroke-width="2"/>
+<circle cx="64" cy="188" r="14" fill="#38B6F5"/><circle cx="64" cy="188" r="7" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="86" y="178" width="52" height="8" rx="4" fill="#CFE3FA"/><rect x="86" y="192" width="34" height="8" rx="4" fill="#E3F0FD"/></g>
+<!-- floating: big gear -->
+<g transform="translate(505 150)"><circle r="40" fill="none" stroke="#38B6F5" stroke-width="14" stroke-dasharray="15.7 15.7"/><circle r="33" fill="#38B6F5"/><circle r="13" fill="#E3F0FD"/></g>
+<g transform="translate(548 215)"><circle r="17" fill="none" stroke="#38B6F5" stroke-width="7" stroke-dasharray="6.7 6.7"/><circle r="14" fill="#38B6F5"/><circle r="5.5" fill="#E3F0FD"/></g>
+<!-- screwdriver -->
+<g transform="rotate(35 80 330)"><rect x="60" y="270" width="22" height="58" rx="10" fill="#2563C9"/><rect x="60" y="292" width="22" height="8" fill="#38B6F5"/><rect x="68" y="328" width="6" height="40" fill="#9CC3EE"/><rect x="66" y="366" width="10" height="6" fill="#6B93C9"/></g>
+<!-- shield check -->
+<g transform="translate(490 372)"><path d="M0-34L30-22V4C30 22 14 33 0 40C-14 33-30 22-30 4V-22Z" fill="#FFFFFF" stroke="#D5E6FA" stroke-width="2"/>
+<path d="M0-26L22-17V3C22 17 11 25 0 31C-11 25-22 17-22 3V-17Z" fill="#4ADE80"/><path d="M-10 2L-3 9L11-7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<!-- sparkles -->
+<path d="M120 90l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#38B6F5"/><path d="M430 62l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#38B6F5"/>
+</svg>

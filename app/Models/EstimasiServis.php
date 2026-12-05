@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EstimasiServis extends Model
 {
     protected $table = 'estimasi_servis';
 
     protected $fillable = [
+        'user_id',
         'session_token',
         'tingkat_kerusakan',
         'usia_laptop',
@@ -26,6 +28,11 @@ class EstimasiServis extends Model
         'estimasi_biaya' => 'integer',
         'detail_fuzzy' => 'array',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     /**
      * Format estimasi_biaya as Indonesian Rupiah.

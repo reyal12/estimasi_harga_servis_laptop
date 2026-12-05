@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100" width="760" height="200"><g transform="translate(0 2) scale(.76)"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B6F5"/><stop offset="1" stop-color="#1D5FCB"/></linearGradient></defs>
+<rect width="128" height="128" rx="30" fill="url(#bg)"/>
+<rect x="24" y="28" width="80" height="54" rx="7" fill="#FFFFFF"/>
+<rect x="30" y="34" width="68" height="42" rx="3" fill="#0F3F85"/>
+<g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M33 46H45L61 70" stroke="#7DD3FC"/><path d="M46 70L64 42L82 70" stroke="#FFFFFF"/><path d="M67 70L83 46H95" stroke="#38B6F5"/></g>
+<path d="M14 86H114L108 94Q106 98 101 98H27Q22 98 20 94Z" fill="#DCEBFA"/>
+<rect x="52" y="86" width="24" height="4" rx="2" fill="#9CC3EE"/>
+<g transform="translate(98 100)"><circle r="14" fill="none" stroke="#38B6F5" stroke-width="5" stroke-dasharray="5.5 5.5"/><circle r="11" fill="#38B6F5"/><circle r="4.5" fill="#1D5FCB"/></g></g>
+<text x="108" y="50" font-family="'Plus Jakarta Sans','Inter','Segoe UI',Arial,sans-serif" font-size="36" font-weight="800" fill="#0B2E5C" letter-spacing="-0.5">Servis Laptop</text>
+<text x="110" y="74" font-family="'Plus Jakarta Sans','Inter','Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#2563C9" letter-spacing="3.2">ESTIMASI CERDAS</text></svg>

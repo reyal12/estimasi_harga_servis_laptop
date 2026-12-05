@@ -1,0 +1,83 @@
+{
+  "versi": "2.0",
+  "output_range": {
+    "min": 50000,
+    "max": 2000000,
+    "step": 1000
+  },
+  "customer_inputs": {
+    "frekuensi_keluhan": {
+      "sesekali": {"label": "Sesekali", "crisp": 2},
+      "beberapa_kali_sehari": {"label": "Beberapa kali sehari", "crisp": 5},
+      "hampir_terus_menerus": {"label": "Hampir terus-menerus", "crisp": 8}
+    },
+    "dampak_penggunaan": {
+      "masih_bisa_dipakai": {"label": "Laptop masih bisa dipakai", "crisp": 2},
+      "fungsi_terganggu": {"label": "Sebagian fungsi terganggu", "crisp": 5},
+      "tidak_bisa_dipakai": {"label": "Laptop tidak bisa dipakai", "crisp": 8}
+    }
+  },
+  "variables": {
+    "frekuensi_keluhan": {
+      "range": [0, 10],
+      "sets": {
+        "sesekali": {"type": "trapesium", "params": [0, 0, 2, 5]},
+        "beberapa_kali": {"type": "segitiga", "params": [2, 5, 8]},
+        "hampir_terus_menerus": {"type": "trapesium", "params": [5, 8, 10, 10]}
+      }
+    },
+    "usia_laptop": {
+      "range": [0, 10],
+      "sets": {
+        "muda": {"type": "trapesium", "params": [0, 0, 2, 5]},
+        "sedang": {"type": "segitiga", "params": [2, 5, 8]},
+        "tua": {"type": "trapesium", "params": [5, 8, 10, 10]}
+      }
+    },
+    "dampak_penggunaan": {
+      "range": [0, 10],
+      "sets": {
+        "masih_bisa_dipakai": {"type": "trapesium", "params": [0, 0, 2, 5]},
+        "sebagian_terganggu": {"type": "segitiga", "params": [2, 5, 8]},
+        "tidak_bisa_dipakai": {"type": "trapesium", "params": [5, 8, 10, 10]}
+      }
+    },
+    "estimasi_biaya": {
+      "range": [50000, 2000000],
+      "sets": {
+        "murah": {"type": "trapesium", "params": [50000, 50000, 300000, 800000]},
+        "sedang": {"type": "segitiga", "params": [300000, 1025000, 1750000]},
+        "mahal": {"type": "trapesium", "params": [1250000, 1750000, 2000000, 2000000]}
+      }
+    }
+  },
+  "rules": [
+    {"no": 1, "frekuensi": "sesekali", "usia": "muda", "dampak": "masih_bisa_dipakai", "biaya": "murah"},
+    {"no": 2, "frekuensi": "sesekali", "usia": "muda", "dampak": "sebagian_terganggu", "biaya": "murah"},
+    {"no": 3, "frekuensi": "sesekali", "usia": "muda", "dampak": "tidak_bisa_dipakai", "biaya": "sedang"},
+    {"no": 4, "frekuensi": "sesekali", "usia": "sedang", "dampak": "masih_bisa_dipakai", "biaya": "murah"},
+    {"no": 5, "frekuensi": "sesekali", "usia": "sedang", "dampak": "sebagian_terganggu", "biaya": "sedang"},
+    {"no": 6, "frekuensi": "sesekali", "usia": "sedang", "dampak": "tidak_bisa_dipakai", "biaya": "sedang"},
+    {"no": 7, "frekuensi": "sesekali", "usia": "tua", "dampak": "masih_bisa_dipakai", "biaya": "sedang"},
+    {"no": 8, "frekuensi": "sesekali", "usia": "tua", "dampak": "sebagian_terganggu", "biaya": "sedang"},
+    {"no": 9, "frekuensi": "sesekali", "usia": "tua", "dampak": "tidak_bisa_dipakai", "biaya": "mahal"},
+    {"no": 10, "frekuensi": "beberapa_kali", "usia": "muda", "dampak": "masih_bisa_dipakai", "biaya": "murah"},
+    {"no": 11, "frekuensi": "beberapa_kali", "usia": "muda", "dampak": "sebagian_terganggu", "biaya": "sedang"},
+    {"no": 12, "frekuensi": "beberapa_kali", "usia": "muda", "dampak": "tidak_bisa_dipakai", "biaya": "sedang"},
+    {"no": 13, "frekuensi": "beberapa_kali", "usia": "sedang", "dampak": "masih_bisa_dipakai", "biaya": "sedang"},
+    {"no": 14, "frekuensi": "beberapa_kali", "usia": "sedang", "dampak": "sebagian_terganggu", "biaya": "sedang"},
+    {"no": 15, "frekuensi": "beberapa_kali", "usia": "sedang", "dampak": "tidak_bisa_dipakai", "biaya": "mahal"},
+    {"no": 16, "frekuensi": "beberapa_kali", "usia": "tua", "dampak": "masih_bisa_dipakai", "biaya": "sedang"},
+    {"no": 17, "frekuensi": "beberapa_kali", "usia": "tua", "dampak": "sebagian_terganggu", "biaya": "mahal"},
+    {"no": 18, "frekuensi": "beberapa_kali", "usia": "tua", "dampak": "tidak_bisa_dipakai", "biaya": "mahal"},
+    {"no": 19, "frekuensi": "hampir_terus_menerus", "usia": "muda", "dampak": "masih_bisa_dipakai", "biaya": "sedang"},
+    {"no": 20, "frekuensi": "hampir_terus_menerus", "usia": "muda", "dampak": "sebagian_terganggu", "biaya": "sedang"},
+    {"no": 21, "frekuensi": "hampir_terus_menerus", "usia": "muda", "dampak": "tidak_bisa_dipakai", "biaya": "mahal"},
+    {"no": 22, "frekuensi": "hampir_terus_menerus", "usia": "sedang", "dampak": "masih_bisa_dipakai", "biaya": "sedang"},
+    {"no": 23, "frekuensi": "hampir_terus_menerus", "usia": "sedang", "dampak": "sebagian_terganggu", "biaya": "mahal"},
+    {"no": 24, "frekuensi": "hampir_terus_menerus", "usia": "sedang", "dampak": "tidak_bisa_dipakai", "biaya": "mahal"},
+    {"no": 25, "frekuensi": "hampir_terus_menerus", "usia": "tua", "dampak": "masih_bisa_dipakai", "biaya": "mahal"},
+    {"no": 26, "frekuensi": "hampir_terus_menerus", "usia": "tua", "dampak": "sebagian_terganggu", "biaya": "mahal"},
+    {"no": 27, "frekuensi": "hampir_terus_menerus", "usia": "tua", "dampak": "tidak_bisa_dipakai", "biaya": "mahal"}
+  ]
+}

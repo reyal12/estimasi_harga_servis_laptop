@@ -3,36 +3,44 @@
 namespace App\Http\Controllers;
 
 use App\Models\EstimasiServis;
+use App\Services\FuzzyEstimationService;
 use Illuminate\Http\Request;
 
 class RiwayatController extends Controller
 {
+    public function __construct(private FuzzyEstimationService $fuzzy) {}
+
     public function index(Request $request)
     {
-        $token    = $request->attributes->get('session_token');
-        $riwayat  = EstimasiServis::where('session_token', $token)
-            ->orderByDesc('created_at')
-            ->paginate(10);
+        $query = EstimasiServis::query()->with('user');
+        if (! $request->user()->isAdmin()) {
+            $query->where('user_id', $request->user()->id);
+        }
+        $riwayat = $query->orderByDesc('created_at')->paginate(10);
 
         return view('riwayat.index', compact('riwayat'));
     }
 
     public function show(Request $request, int $id)
     {
-        $token    = $request->attributes->get('session_token');
-        $estimasi = EstimasiServis::where('id', $id)
-            ->where('session_token', $token)
-            ->firstOrFail();
+        $query = EstimasiServis::where('id', $id);
+        if (! $request->user()->isAdmin()) {
+            $query->where('user_id', $request->user()->id);
+        }
+        $estimasi = $query->firstOrFail();
 
-        return view('riwayat.detail', compact('estimasi'));
+        $fuzzyConfig = $this->fuzzy->configuration();
+
+        return view('riwayat.detail', compact('estimasi', 'fuzzyConfig'));
     }
 
     public function destroy(Request $request, int $id)
     {
-        $token    = $request->attributes->get('session_token');
-        $estimasi = EstimasiServis::where('id', $id)
-            ->where('session_token', $token)
-            ->firstOrFail();
+        $query = EstimasiServis::where('id', $id);
+        if (! $request->user()->isAdmin()) {
+            $query->where('user_id', $request->user()->id);
+        }
+        $estimasi = $query->firstOrFail();
 
         $estimasi->delete();
 

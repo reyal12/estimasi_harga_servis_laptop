@@ -4,104 +4,314 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Estimasi Biaya Servis Laptop')</title>
-    <!-- Bootstrap 5 -->
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-icon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #17365D;
-            --primary-light: #1F4E79;
-            --accent: #2E86AB;
-            --murah: #198754;
-            --sedang: #fd7e14;
+            --primary: #123b70;
+            --primary-light: #1d5ca6;
+            --accent: #3478d4;
+            --accent-soft: #eaf3ff;
+            --ink: #1d2b3a;
+            --muted: #718096;
+            --canvas: #f4f7fb;
+            --line: #e1e9f2;
+            --murah: #16834a;
+            --sedang: #3478d4;
             --mahal: #dc3545;
         }
-        body { background-color: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
-        .navbar-brand { font-weight: 700; letter-spacing: 0.5px; }
-        .navbar { background: linear-gradient(135deg, var(--primary), var(--primary-light)); box-shadow: 0 2px 8px rgba(0,0,0,.2); }
-        .card { border: none; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,.08); }
-        .card-header { border-radius: 12px 12px 0 0 !important; }
-        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
-        .btn-primary:hover { background-color: var(--primary-light); border-color: var(--primary-light); }
+        * { box-sizing: border-box; }
+        body { min-height:100vh; margin:0; overflow-x:hidden; background:var(--canvas); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:14px; -webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4,h5,h6,.topbar-title,.sidebar-brand strong { font-family:Poppins,Inter,sans-serif; }
+        a { transition:color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease; }
+        .app-shell { min-height:100vh;display:flex; }
+        .app-sidebar { position:fixed;inset:0 auto 0 0;z-index:1045;width:270px;height:100vh;padding:22px 15px 16px;color:#fff;background:linear-gradient(160deg,#102a49 0%,#15477f 54%,#236fba 100%);border:0;transform:translateX(-100%);visibility:hidden;transition:transform .24s ease,visibility .24s ease; }
+        .app-sidebar.is-open { transform:translateX(0);visibility:visible; }
+        .sidebar-backdrop { position:fixed;inset:0;z-index:1040;width:100%;height:100%;border:0;background:rgba(13,31,51,.48);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease; }
+        .sidebar-backdrop.is-open { opacity:1;visibility:visible; }
+        body.sidebar-open { overflow:hidden; }
+        .sidebar-body { height:100%;display:flex;flex-direction:column; }
+        .sidebar-close-btn { display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.08);color:#fff;font-size:17px; }
+        .sidebar-brand { display:flex; align-items:center; gap:11px; margin:0 5px 30px; color:#fff; text-decoration:none; }
+        .sidebar-brand-icon { width:42px;height:42px;display:block;flex:none;object-fit:contain; }
+        .sidebar-brand strong { display:block;font-size:14px;letter-spacing:-.2px; }
+        .sidebar-brand small { display:block;margin-top:2px;color:rgba(255,255,255,.58);font-size:10px;letter-spacing:.08em;text-transform:uppercase; }
+        .sidebar-section { margin:0 10px 8px;color:rgba(255,255,255,.48);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase; }
+        .sidebar-nav { display:grid;gap:5px; }
+        .sidebar-link { display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:rgba(255,255,255,.74);font-size:13px;font-weight:500;text-decoration:none; }
+        .sidebar-link i { width:18px;font-size:16px;text-align:center; }
+        .sidebar-link:hover,.sidebar-link.active { color:#fff;background:rgba(111,174,248,.18); }
+        .sidebar-link.active { box-shadow:inset 3px 0 #7db7ff; }
+        .sidebar-link.active i { color:#9bc8ff; }
+        .sidebar-bottom { margin-top:auto;padding-top:18px; }
+        .sidebar-user { display:flex;align-items:center;gap:10px;padding:12px 9px;border-top:1px solid rgba(255,255,255,.12); }
+        .user-avatar { width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:linear-gradient(145deg,rgba(117,178,255,.32),rgba(40,196,219,.2));color:#d9ecff;font-size:17px; }
+        .sidebar-user-name { min-width:0;color:#fff;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+        .sidebar-user-role { color:rgba(255,255,255,.55);font-size:10px; }
+        .sidebar-logout { width:100%;border:1px solid rgba(191,219,254,.22);border-radius:9px;padding:10px 11px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.82);text-align:left;font-size:12px; }
+        .sidebar-logout:hover { border-color:rgba(191,219,254,.45);background:rgba(125,183,255,.14);color:#fff; }
+        .app-main { width:calc(100% - 270px);min-width:0;min-height:100vh;margin-left:270px;display:flex;flex:0 0 calc(100% - 270px);flex-direction:column; }
+        .app-topbar { position:sticky;top:0;z-index:20;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(20px,4vw,48px);background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px); }
+        .topbar-kicker { color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase; }
+        .topbar-title { margin-top:2px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35; }
+        .topbar-actions { display:flex;align-items:center;gap:12px; }
+        .topbar-profile { display:flex;align-items:center;gap:9px;padding:5px 10px 5px 6px;border:1px solid transparent;border-radius:12px;background:#eaf3ff;color:var(--ink);text-decoration:none; }
+        .topbar-profile:hover { border-color:transparent;background:#dcecff;color:var(--primary); }
+        .topbar-avatar { width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:linear-gradient(145deg,#d9eaff,#c7f1f8);color:#2869b7;font-size:16px; }
+        .topbar-profile-name { max-width:155px;overflow:hidden;color:var(--ink);font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap; }
+        .topbar-profile-role { color:var(--muted);font-size:10px;line-height:1.2; }
+        .mobile-menu-btn { width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--primary);font-size:19px; }
+        .page-content { width:100%;max-width:1600px;margin:0 auto;padding:30px clamp(20px,4vw,48px) 40px;flex:1; }
+        .app-footer { padding:16px clamp(20px,4vw,48px);border-top:1px solid var(--line);color:var(--muted);font-size:11px; }
+        .card { border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 5px 20px rgba(31,42,52,.035); }
+        .card-header { border-bottom:1px solid var(--line);background:#fff; }
+        .btn { border-radius:9px;font-weight:600; }
+        .btn-primary { background:var(--primary);border-color:var(--primary); }
+        .btn-primary:hover,.btn-primary:focus { background:var(--primary-light);border-color:var(--primary-light); }
+        .btn-accent { background:linear-gradient(135deg,#3478d4,#2563b8);border-color:#3478d4;color:#fff;box-shadow:0 5px 12px rgba(37,99,184,.16); }
+        .btn-accent:hover,.btn-accent:focus { background:linear-gradient(135deg,#286bc4,#1d559f);border-color:#286bc4;color:#fff; }
+        .btn-outline-primary { color:var(--primary);border-color:#cdd7df; }
+        .btn-outline-primary:hover { background:var(--primary);border-color:var(--primary); }
+        .form-control,.form-select { min-height:43px;border-color:#dedbd6;border-radius:9px;color:var(--ink); }
+        .form-control:focus,.form-select:focus { border-color:#79a9e7;box-shadow:0 0 0 .2rem rgba(52,120,212,.13); }
+        .form-label { color:#344250;font-size:12px; }
+        .number-input-group { width:184px;flex-wrap:nowrap; }
+        .number-step-input { min-width:48px!important;padding-right:4px;padding-left:4px;text-align:center; }
+        .number-step-button { display:grid;place-items:center;min-width:32px;border:1px solid #dedbd6;background:#f8fafc;color:var(--primary); }
+        .number-step-button:hover { background:var(--accent-soft);color:var(--primary-light); }
+        .number-step-button:focus-visible { z-index:3;outline:2px solid var(--accent);outline-offset:1px; }
+        .number-step-button:active { background:#dcecff; }
+        .number-step-button:first-child { border-radius:9px 0 0 9px; }
+        .number-step-button:last-of-type { border-left:0;border-radius:0; }
+        .number-step-input::-webkit-inner-spin-button,.number-step-input::-webkit-outer-spin-button { margin:0;-webkit-appearance:none; }
+        .number-step-input { -moz-appearance:textfield; }
+        .page-heading { display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px; }
+        .page-heading > div { min-width:0; }
+        .page-heading h1 { margin:0;color:var(--ink);font-size:clamp(22px,2.4vw,29px);font-weight:750;letter-spacing:-.7px;line-height:1.25;overflow-wrap:anywhere; }
+        .page-heading p,.section-description { max-width:650px;margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.65; }
+        .eyebrow { color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase; }
+        .section-title { margin:0;color:var(--ink);font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere; }
+        .text-muted { color:var(--muted)!important; }
+        .table { --bs-table-bg:transparent; --bs-table-color:var(--ink); }
+        .table thead th { padding-top:13px;padding-bottom:13px;border-bottom-color:var(--line);color:#77828b;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap; }
+        .table tbody td { padding-top:13px;padding-bottom:13px;border-bottom-color:#f0ede9;font-size:12px; }
         .badge-murah  { background-color: var(--murah); }
         .badge-sedang { background-color: var(--sedang); }
         .badge-mahal  { background-color: var(--mahal); }
         .text-murah  { color: var(--murah); }
         .text-sedang { color: var(--sedang); }
         .text-mahal  { color: var(--mahal); }
-        .footer { background-color: var(--primary); color: rgba(255,255,255,.7); }
-        .hero-icon { font-size: 3rem; color: var(--accent); }
-        .alert-perkiraan { background-color: #fff3cd; border-left: 4px solid #ffc107; color: #856404; }
-        .table-fuzzy td, .table-fuzzy th { font-size: .85rem; vertical-align: middle; }
+        .alert-perkiraan { background:#eef6ff;border:1px solid #d5e7fb;border-left:4px solid var(--accent);color:#395a7d; }
+        .auth-page { min-height:100vh;background:radial-gradient(circle at 12% 8%,#dcecff 0,transparent 30%),linear-gradient(140deg,#f7faff 0%,#edf3fb 100%); }
+        .auth-main { min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px; }
+        .auth-brand { display:block;margin-bottom:20px;text-decoration:none; }
+        .auth-brand img { display:block;width:min(228px,70vw);height:auto; }
+        .auth-card { width:100%;max-width:510px;border-radius:18px;box-shadow:0 18px 55px rgba(35,45,54,.09); }
+        .auth-card .form-control { min-height:46px; }
+        .brand-mark { width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:21px; }
+        .auth-caption { margin:18px 0 0;color:var(--muted);font-size:11px;text-align:center; }
         .range-slider { accent-color: var(--primary); }
+        .hero-panel { position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(150px,.55fr);align-items:center;gap:24px;padding:34px 38px;border:1px solid #d8e6f5;border-radius:20px;background:linear-gradient(115deg,#e8f2ff 0%,#f8fbff 60%,#fff 100%);box-shadow:0 8px 25px rgba(31,60,91,.045); }
+        .hero-panel:after { position:absolute;right:-60px;top:-110px;width:300px;height:300px;border:1px solid rgba(52,120,212,.16);border-radius:50%;content:""; }
+        .hero-panel h1 { max-width:680px;margin:8px 0 10px;color:var(--ink);font-size:clamp(23px,3vw,36px);font-weight:780;letter-spacing:-1.1px;line-height:1.2;overflow-wrap:anywhere; }
+        .hero-panel p { max-width:570px;margin:0 0 20px;color:#6d7881;font-size:12px;line-height:1.7; }
+        .hero-visual { position:relative;z-index:1;display:grid;justify-items:center;gap:5px;min-height:145px;color:var(--primary); }
+        .hero-laptop-image { display:block;width:min(100%,300px);height:auto; }
+        .stat-card { height:100%;padding:20px; }
+        .stat-icon { width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:18px; }
+        .stat-value { margin-top:16px;color:var(--ink);font-size:27px;font-weight:750;letter-spacing:-.7px; }
+        .stat-label { margin-top:2px;color:var(--muted);font-size:12px;line-height:1.5; }
+        .step-card { height:100%;padding:18px;border:1px solid var(--line);border-radius:13px;background:#fff; }
+        .step-number { width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800; }
+        .step-card h3 { margin:14px 0 5px;font-size:13px;font-weight:700; }
+        .step-card p { margin:0;color:var(--muted);font-size:12px;line-height:1.6; }
+        .input-hint { margin-top:8px;padding:10px 12px;border:1px solid #e5edf6;border-radius:9px;background:#f7faff;color:#64748b;font-size:12px;line-height:1.6; }
+        .input-hint strong { color:#45515c; }
+        .rule-description { min-width:330px;white-space:normal;line-height:1.6; }
+        .metric-icon { width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:18px; }
+        .result-price { color:var(--primary);font-size:clamp(38px,6vw,58px);font-weight:800;letter-spacing:-2px;line-height:1.1; }
+        .empty-state { padding:52px 20px;text-align:center; }
+        .empty-state-icon { width:58px;height:58px;display:grid;place-items:center;margin:0 auto 15px;border-radius:18px;background:var(--accent-soft);color:var(--accent);font-size:25px; }
+        @media (min-width:992px) {
+            .app-sidebar { transform:none;visibility:visible; }
+            .sidebar-backdrop { display:none; }
+        }
+        @media (max-width:991.98px) {
+            .app-main { width:100%;margin-left:0;flex:1; }
+            .app-sidebar { height:100vh; }
+            .app-topbar { min-height:64px;padding:10px 18px; }
+            .page-content { padding:23px 18px 32px; }
+            .app-footer { padding:14px 18px; }
+        }
+        @media (max-width:640px) {
+            .hero-panel { grid-template-columns:minmax(0,1fr);padding:25px 22px; }
+            .hero-visual { display:none; }
+            .page-heading { align-items:flex-start;flex-direction:column; }
+            .page-heading .btn { width:100%; }
+            .result-price { letter-spacing:-1.2px; }
+        }
+        @media (max-width:575.98px) {
+            .app-topbar { flex-wrap:wrap;gap:8px; }
+            .app-topbar > .d-flex { min-width:0; }
+            .topbar-title { font-size:14px; }
+            .topbar-actions { width:100%;justify-content:flex-end; }
+            .page-content { padding-right:14px;padding-left:14px; }
+            .page-heading { gap:10px;margin-bottom:18px; }
+            .page-heading p { max-width:none; }
+            .card-body.p-4 { padding:1rem!important; }
+            .card-header.px-4 { padding-right:1rem!important;padding-left:1rem!important; }
+            .hero-panel { padding:23px 18px; }
+            .stat-card { padding:16px; }
+        }
+        @media (max-width:430px) {
+            .topbar-profile-copy { display:none; }
+            .topbar-profile { padding:4px; }
+            .topbar-actions { gap:7px; }
+            .page-heading h1 { font-size:22px; }
+            .input-hint { padding:9px 10px; }
+            .number-input-group { width:174px; }
+            .number-step-button { min-width:29px; }
+        }
     </style>
     @stack('styles')
 </head>
-<body>
-
-<!-- Navbar -->
-<nav class="navbar navbar-dark navbar-expand-lg">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('dashboard') }}">
-            <i class="bi bi-laptop me-2"></i>Estimasi Servis Laptop
+<body class="{{ request()->routeIs('login', 'register') ? 'auth-page' : 'app-page' }}">
+@if(request()->routeIs('login', 'register'))
+    <main class="auth-main">
+        <a class="auth-brand" href="{{ route('login') }}">
+            <img src="{{ asset('images/logo-horizontal.svg') }}" alt="Servis Laptop — Estimasi Cerdas">
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active fw-semibold' : '' }}"
-                       href="{{ route('dashboard') }}">
-                        <i class="bi bi-house me-1"></i>Dashboard
+        @yield('content')
+        <p class="auth-caption">Hasil estimasi merupakan perkiraan awal, bukan harga final bengkel.</p>
+    </main>
+@else
+    @auth
+    <div class="app-shell">
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Tutup menu navigasi" tabindex="-1"></button>
+        <aside class="app-sidebar" id="appSidebar" aria-label="Navigasi aplikasi">
+            <div class="d-flex d-lg-none align-items-center justify-content-between px-2 pb-3">
+                <span class="text-white fw-semibold" id="appSidebarLabel">Menu navigasi</span>
+                <button type="button" class="sidebar-close-btn" id="sidebarClose" aria-label="Tutup menu"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="sidebar-body">
+                <a class="sidebar-brand" href="{{ route('dashboard') }}">
+                    <img class="sidebar-brand-icon" src="{{ asset('images/logo-icon.svg') }}" alt="">
+                    <span><strong>Servis Laptop</strong><small>Estimasi cerdas</small></span>
+                </a>
+                <div class="sidebar-section">Menu utama</div>
+                <nav class="sidebar-nav" aria-label="Navigasi utama">
+                    <a class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
+                        <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('estimasi.*') ? 'active fw-semibold' : '' }}"
-                       href="{{ route('estimasi.form') }}">
-                        <i class="bi bi-calculator me-1"></i>Estimasi
+                    @unless(auth()->user()->isAdmin())
+                    <a class="sidebar-link {{ request()->routeIs('estimasi.*') ? 'active' : '' }}" href="{{ route('estimasi.form') }}">
+                        <i class="bi bi-calculator"></i><span>Buat estimasi</span>
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('riwayat.*') ? 'active fw-semibold' : '' }}"
-                       href="{{ route('riwayat.index') }}">
-                        <i class="bi bi-clock-history me-1"></i>Riwayat
+                    @endunless
+                    <a class="sidebar-link {{ request()->routeIs('riwayat.*') ? 'active' : '' }}" href="{{ route('riwayat.index') }}">
+                        <i class="bi bi-clock-history"></i><span>Riwayat estimasi</span>
                     </a>
-                </li>
-            </ul>
+                    <a class="sidebar-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
+                        <i class="bi bi-person-gear"></i><span>Profil saya</span>
+                    </a>
+                    @if(auth()->user()->isAdmin())
+                    <a class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                        <i class="bi bi-shield-check"></i><span>Panel admin</span>
+                    </a>
+                    <a class="sidebar-link {{ request()->routeIs('admin.model') ? 'active' : '' }}" href="{{ route('admin.model') }}">
+                        <i class="bi bi-diagram-3"></i><span>Model fuzzy</span>
+                    </a>
+                    @endif
+                </nav>
+                <div class="sidebar-bottom">
+                    @unless(auth()->user()->isAdmin())
+                    <div class="sidebar-user">
+                        <span class="user-avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+                        <div class="min-w-0">
+                            <div class="sidebar-user-name">{{ auth()->user()->name }}</div>
+                            <div class="sidebar-user-role">Pelanggan</div>
+                        </div>
+                    </div>
+                    @endunless
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="sidebar-logout" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Keluar dari akun</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="mobile-menu-btn d-lg-none" type="button" id="sidebarToggle" aria-controls="appSidebar" aria-expanded="false" aria-label="Buka menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div>
+                        <div class="topbar-kicker">Sistem pendukung keputusan</div>
+                        <div class="topbar-title">Estimasi servis laptop</div>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <a href="{{ route('profile.edit') }}" class="topbar-profile" aria-label="Buka profil {{ auth()->user()->name }}">
+                        <span class="topbar-avatar"><i class="bi bi-person-fill"></i></span>
+                        <span class="topbar-profile-copy">
+                            <span class="topbar-profile-name d-block">{{ auth()->user()->name }}</span>
+                            <span class="topbar-profile-role d-block">{{ auth()->user()->isAdmin() ? 'Administrator' : 'Pengguna' }}</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <main class="page-content">
+                @if(session('success'))
+                    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert">
+                        <i class="bi bi-check-circle me-2"></i>{{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+                @if(session('error'))
+                    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-triangle me-2"></i>{{ session('error') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+                @yield('content')
+            </main>
         </div>
     </div>
-</nav>
-
-<!-- Content -->
-<main class="container py-4">
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="bi bi-check-circle me-2"></i>{{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="bi bi-exclamation-triangle me-2"></i>{{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    @yield('content')
-</main>
-
-<!-- Footer -->
-<footer class="footer py-3 mt-4">
-    <div class="container text-center small">
-        Sistem Estimasi Biaya Servis Laptop &bull; Metode Fuzzy Mamdani &bull;
-        Hasil yang ditampilkan adalah <strong class="text-warning">perkiraan</strong>, bukan harga pasti.
-    </div>
-</footer>
-
+    @endauth
+@endif
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(() => {
+    const sidebar = document.getElementById('appSidebar');
+    const toggle = document.getElementById('sidebarToggle');
+    const close = document.getElementById('sidebarClose');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    if (!sidebar || !toggle || !close || !backdrop) return;
+
+    const setOpen = open => {
+        sidebar.classList.toggle('is-open', open);
+        backdrop.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('sidebar-open', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(!sidebar.classList.contains('is-open')));
+    close.addEventListener('click', () => setOpen(false));
+    backdrop.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 992) setOpen(false);
+    });
+})();
+</script>
 @stack('scripts')
 </body>
 </html>
