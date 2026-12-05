@@ -26,6 +26,11 @@ class RoleAccessTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.dashboard'))
             ->assertOk()
+            ->assertSee('Dashboard administrator')
+            ->assertSee(route('admin.dashboard'))
+            ->assertDontSee('Panel admin')
+            ->assertSee('<span>Profil</span>', false)
+            ->assertDontSee('<span>Profil saya</span>', false)
             ->assertSee('Daftar akun')
             ->assertDontSee('Buat estimasi')
             ->assertDontSee('Estimasi baru');
@@ -53,6 +58,17 @@ class RoleAccessTest extends TestCase
         $this->actingAs($customer)
             ->get(route('admin.model'))
             ->assertForbidden();
+    }
+
+    public function test_customer_dashboard_uses_the_short_profile_navigation_label(): void
+    {
+        $customer = User::factory()->create(['role' => 'pengguna']);
+
+        $this->actingAs($customer)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('<span>Profil</span>', false)
+            ->assertDontSee('<span>Profil saya</span>', false);
     }
 
     public function test_admin_is_limited_to_monitoring_and_cannot_create_or_delete_estimations(): void

@@ -1,36 +1,39 @@
 @extends('layouts.app')
 
-@section('title', 'Panel Administrator')
+@section('title', 'Dashboard Administrator')
 
 @section('content')
-<div class="page-heading">
+<section class="hero-panel admin-hero-panel mb-4">
     <div>
         <span class="eyebrow">Ringkasan sistem</span>
-        <h1 class="mt-1">Panel administrator</h1>
-        <p>Pantau aktivitas estimasi dan akun yang terdaftar pada sistem.</p>
-        <a href="{{ route('admin.model') }}" class="btn btn-outline-primary mt-2">
+        <h1 class="mt-1">Dashboard administrator</h1>
+        <p>Ringkasan pelanggan, estimasi, dan aktivitas terbaru pada sistem.</p>
+        <a href="{{ route('admin.model') }}" class="btn btn-accent admin-model-cta">
             <i class="bi bi-diagram-3 me-2"></i>Tinjau model fuzzy
         </a>
     </div>
-</div>
+    <div class="hero-visual" aria-hidden="true">
+        <img class="hero-laptop-image" src="{{ asset('images/hero-laptop.svg') }}" alt="">
+    </div>
+</section>
 
 <div class="row g-4 mb-4">
     <div class="col-md-4">
-        <div class="card stat-card">
+        <div class="card stat-card stat-card-compact">
             <div class="stat-icon"><i class="bi bi-people"></i></div>
             <div class="stat-value">{{ $stats['pelanggan'] }}</div>
             <div class="stat-label">Total pelanggan</div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card stat-card">
+        <div class="card stat-card stat-card-compact">
             <div class="stat-icon"><i class="bi bi-receipt"></i></div>
             <div class="stat-value">{{ $stats['estimasi'] }}</div>
             <div class="stat-label">Total estimasi</div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card stat-card">
+        <div class="card stat-card stat-card-compact">
             <div class="stat-icon"><i class="bi bi-tools"></i></div>
             <div class="stat-value">{{ $stats['mahal'] }}</div>
             <div class="stat-label">Estimasi kategori mahal</div>

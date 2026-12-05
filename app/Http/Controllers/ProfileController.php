@@ -10,7 +10,9 @@ class ProfileController extends Controller
 {
     public function edit(Request $request)
     {
-        return view('profile.edit', ['user' => $request->user()]);
+        $view = $request->user()->isAdmin() ? 'admin.profile.edit' : 'pengguna.profile.edit';
+
+        return view($view, ['user' => $request->user()]);
     }
 
     public function update(Request $request)

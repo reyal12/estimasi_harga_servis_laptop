@@ -16,6 +16,6 @@ class DashboardController extends Controller
 
         $jumlahEstimasi = EstimasiServis::where('user_id', $user->id)->count();
 
-        return view('dashboard', compact('jumlahEstimasi', 'user'));
+        return view('pengguna.dashboard', compact('jumlahEstimasi', 'user'));
     }
 }

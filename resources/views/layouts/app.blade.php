@@ -52,10 +52,10 @@
         .user-avatar { width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:linear-gradient(145deg,rgba(117,178,255,.32),rgba(40,196,219,.2));color:#d9ecff;font-size:17px; }
         .sidebar-user-name { min-width:0;color:#fff;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
         .sidebar-user-role { color:rgba(255,255,255,.55);font-size:10px; }
-        .sidebar-logout { width:100%;border:1px solid rgba(191,219,254,.22);border-radius:9px;padding:10px 11px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.82);text-align:left;font-size:12px; }
+        .sidebar-logout { width:100%;border:1px solid rgba(191,219,254,.22);border-radius:9px;padding:10px 11px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.82);text-align:center;font-size:12px; }
         .sidebar-logout:hover { border-color:rgba(191,219,254,.45);background:rgba(125,183,255,.14);color:#fff; }
         .app-main { width:calc(100% - 270px);min-width:0;min-height:100vh;margin-left:270px;display:flex;flex:0 0 calc(100% - 270px);flex-direction:column; }
-        .app-topbar { position:sticky;top:0;z-index:20;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(20px,4vw,48px);background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px); }
+        .app-topbar { position:sticky;top:0;z-index:20;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 12px 12px clamp(20px,4vw,48px);background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px); }
         .topbar-kicker { color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase; }
         .topbar-title { margin-top:2px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35; }
         .topbar-actions { display:flex;align-items:center;gap:12px; }
@@ -65,7 +65,7 @@
         .topbar-profile-name { max-width:155px;overflow:hidden;color:var(--ink);font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap; }
         .topbar-profile-role { color:var(--muted);font-size:10px;line-height:1.2; }
         .mobile-menu-btn { width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--primary);font-size:19px; }
-        .page-content { width:100%;max-width:1600px;margin:0 auto;padding:30px clamp(20px,4vw,48px) 40px;flex:1; }
+        .page-content { width:100%;max-width:1600px;margin:0 auto;padding:30px 24px 40px clamp(20px,4vw,48px);flex:1; }
         .app-footer { padding:16px clamp(20px,4vw,48px);border-top:1px solid var(--line);color:var(--muted);font-size:11px; }
         .card { border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 5px 20px rgba(31,42,52,.035); }
         .card-header { border-bottom:1px solid var(--line);background:#fff; }
@@ -108,12 +108,49 @@
         .alert-perkiraan { background:#eef6ff;border:1px solid #d5e7fb;border-left:4px solid var(--accent);color:#395a7d; }
         .auth-page { min-height:100vh;background:radial-gradient(circle at 12% 8%,#dcecff 0,transparent 30%),linear-gradient(140deg,#f7faff 0%,#edf3fb 100%); }
         .auth-main { min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px; }
+        .auth-main-split { padding:20px 22px; }
+        .auth-main-split .auth-brand { display:none; }
+        .auth-main-register { padding-top:12px;padding-bottom:12px; }
         .auth-brand { display:block;margin-bottom:20px;text-decoration:none; }
         .auth-brand img { display:block;width:min(228px,70vw);height:auto; }
         .auth-card { width:100%;max-width:510px;border-radius:18px;box-shadow:0 18px 55px rgba(35,45,54,.09); }
         .auth-card .form-control { min-height:46px; }
         .brand-mark { width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:21px; }
-        .auth-caption { margin:18px 0 0;color:var(--muted);font-size:11px;text-align:center; }
+        .auth-split-layout { width:min(1120px,100%);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid rgba(207,222,239,.9);border-radius:24px;background:#fff;box-shadow:0 24px 70px rgba(25,57,91,.13); }
+        .auth-hero { position:relative;isolation:isolate;display:flex;min-width:0;min-height:570px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:38px;background:linear-gradient(150deg,#102a49 0%,#15477f 56%,#3478d4 100%);color:#fff; }
+        .auth-hero:before,.auth-hero:after { position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.13);border-radius:50%;content:""; }
+        .auth-hero:before { top:-150px;right:-110px;width:390px;height:390px; }
+        .auth-hero:after { right:-30px;bottom:-220px;width:440px;height:440px; }
+        .auth-inline-brand { display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none; }
+        .auth-inline-brand img { width:46px;height:46px;object-fit:contain; }
+        .auth-inline-brand strong,.auth-inline-brand small { display:block; }
+        .auth-inline-brand strong { font-family:Poppins,Inter,sans-serif;font-size:15px;letter-spacing:-.2px; }
+        .auth-inline-brand small { margin-top:2px;color:rgba(255,255,255,.7);font-size:10px;letter-spacing:.1em;text-transform:uppercase; }
+        .auth-hero-copy { position:relative;z-index:1;max-width:390px;margin:auto 0; }
+        .auth-hero-kicker { color:#bcd8ff;font-size:10px;font-weight:800;letter-spacing:.15em; }
+        .auth-hero-copy h1 { margin:12px 0;color:#fff;font-family:Poppins,Inter,sans-serif;font-size:clamp(30px,3vw,38px);font-weight:750;letter-spacing:-1.1px;line-height:1.16; }
+        .auth-main-split:not(.auth-main-register) .auth-hero-copy { transform:translateY(-56px); }
+        .auth-hero-footer { position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.78);font-size:11px;font-weight:600; }
+        .auth-hero-footer span+span:before { margin-right:10px;color:rgba(255,255,255,.45);content:"·"; }
+        .auth-form-panel { display:flex;min-width:0;flex-direction:column;justify-content:center;padding:54px clamp(30px,5vw,64px); }
+        .auth-form-heading { margin-bottom:30px; }
+        .auth-form-heading h2 { margin:0;color:var(--ink);font-family:Poppins,Inter,sans-serif;font-size:28px;font-weight:750;letter-spacing:-.7px; }
+        .auth-form-heading p { margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.6; }
+        .auth-form-panel .form-control { min-height:46px; }
+        .auth-form-panel .form-label { margin-bottom:7px; }
+        .auth-form-panel .form-check-label { color:#66758a;font-size:12px; }
+        .auth-submit { min-height:46px;box-shadow:0 7px 16px rgba(18,59,112,.17); }
+        .auth-register-panel { padding:28px clamp(30px,5vw,56px); }
+        .auth-register-panel .auth-form-heading { margin-bottom:18px; }
+        .auth-register-panel .auth-form-heading h2 { font-size:25px; }
+        .auth-register-panel .auth-submit { min-height:42px; }
+        .auth-register-form .form-control { min-height:40px; }
+        .auth-register-form .form-label { margin-bottom:4px; }
+        .auth-register-form .mb-3 { margin-bottom:.65rem!important; }
+        .auth-register-form .mb-4 { margin-bottom:.75rem!important; }
+        .auth-register-footer { margin-top:14px!important; }
+        .auth-main-register .auth-hero-copy { transform:translateY(-48px); }
+        .auth-main-register .auth-hero-copy h1 { max-width:330px;font-size:clamp(26px,2.6vw,32px); }
         .range-slider { accent-color: var(--primary); }
         .hero-panel { position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(150px,.55fr);align-items:center;gap:24px;padding:34px 38px;border:1px solid #d8e6f5;border-radius:20px;background:linear-gradient(115deg,#e8f2ff 0%,#f8fbff 60%,#fff 100%);box-shadow:0 8px 25px rgba(31,60,91,.045); }
         .hero-panel:after { position:absolute;right:-60px;top:-110px;width:300px;height:300px;border:1px solid rgba(52,120,212,.16);border-radius:50%;content:""; }
@@ -121,7 +158,18 @@
         .hero-panel p { max-width:570px;margin:0 0 20px;color:#6d7881;font-size:12px;line-height:1.7; }
         .hero-visual { position:relative;z-index:1;display:grid;justify-items:center;gap:5px;min-height:145px;color:var(--primary); }
         .hero-laptop-image { display:block;width:min(100%,300px);height:auto; }
+        .admin-hero-panel { grid-template-columns:minmax(0,1.5fr) minmax(140px,.5fr);padding:24px 30px; }
+        .admin-hero-panel .eyebrow { font-size:11px; }
+        .admin-hero-panel h1 { font-size:clamp(26px,2.6vw,34px); }
+        .admin-hero-panel p { margin-bottom:14px;font-size:13px; }
+        .admin-hero-panel .hero-visual { min-height:110px; }
+        .admin-hero-panel .hero-laptop-image { width:min(100%,240px); }
+        .admin-model-cta { padding:9px 15px;font-size:13px; }
         .stat-card { height:100%;padding:20px; }
+        .stat-card-compact { padding:16px; }
+        .stat-card-compact .stat-icon { width:36px;height:36px;font-size:16px; }
+        .stat-card-compact .stat-value { margin-top:10px;font-size:24px; }
+        .stat-card-compact .stat-label { font-size:11px; }
         .stat-icon { width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:18px; }
         .stat-value { margin-top:16px;color:var(--ink);font-size:27px;font-weight:750;letter-spacing:-.7px; }
         .stat-label { margin-top:2px;color:var(--muted);font-size:12px;line-height:1.5; }
@@ -154,6 +202,15 @@
             .page-heading .btn { width:100%; }
             .result-price { letter-spacing:-1.2px; }
         }
+        @media (max-width:767.98px) {
+            .auth-main-split { padding:18px 14px; }
+            .auth-split-layout { grid-template-columns:minmax(0,1fr);max-width:560px; }
+            .auth-hero { min-height:300px;padding:26px; }
+            .auth-hero-copy { margin:0; }
+            .auth-main-split:not(.auth-main-register) .auth-hero-copy { transform:none; }
+            .auth-main-register .auth-hero-copy { transform:none; }
+            .auth-form-panel { padding:34px 30px; }
+        }
         @media (max-width:575.98px) {
             .app-topbar { flex-wrap:wrap;gap:8px; }
             .app-topbar > .d-flex { min-width:0; }
@@ -166,6 +223,13 @@
             .card-header.px-4 { padding-right:1rem!important;padding-left:1rem!important; }
             .hero-panel { padding:23px 18px; }
             .stat-card { padding:16px; }
+            .auth-hero { min-height:0;gap:28px;padding:23px; }
+            .auth-hero-copy { margin:0; }
+            .auth-hero-copy h1 { max-width:360px;font-size:30px; }
+            .auth-hero-footer { padding-top:14px;font-size:10px; }
+            .auth-form-panel { padding:28px 22px; }
+            .auth-form-heading { margin-bottom:22px; }
+            .auth-form-heading h2 { font-size:25px; }
         }
         @media (max-width:430px) {
             .topbar-profile-copy { display:none; }
@@ -181,12 +245,11 @@
 </head>
 <body class="{{ request()->routeIs('login', 'register') ? 'auth-page' : 'app-page' }}">
 @if(request()->routeIs('login', 'register'))
-    <main class="auth-main">
+    <main class="auth-main {{ request()->routeIs('login', 'register') ? 'auth-main-split' : '' }} {{ request()->routeIs('register') ? 'auth-main-register' : '' }}">
         <a class="auth-brand" href="{{ route('login') }}">
             <img src="{{ asset('images/logo-horizontal.svg') }}" alt="Servis Laptop — Estimasi Cerdas">
         </a>
         @yield('content')
-        <p class="auth-caption">Hasil estimasi merupakan perkiraan awal, bukan harga final bengkel.</p>
     </main>
 @else
     @auth
@@ -204,28 +267,29 @@
                 </a>
                 <div class="sidebar-section">Menu utama</div>
                 <nav class="sidebar-nav" aria-label="Navigasi utama">
+                    @if(auth()->user()->isAdmin())
+                    <a class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                        <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
+                    </a>
+                    @else
                     <a class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
                         <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
                     </a>
-                    @unless(auth()->user()->isAdmin())
                     <a class="sidebar-link {{ request()->routeIs('estimasi.*') ? 'active' : '' }}" href="{{ route('estimasi.form') }}">
                         <i class="bi bi-calculator"></i><span>Buat estimasi</span>
                     </a>
-                    @endunless
+                    @endif
                     <a class="sidebar-link {{ request()->routeIs('riwayat.*') ? 'active' : '' }}" href="{{ route('riwayat.index') }}">
                         <i class="bi bi-clock-history"></i><span>Riwayat estimasi</span>
                     </a>
-                    <a class="sidebar-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
-                        <i class="bi bi-person-gear"></i><span>Profil saya</span>
-                    </a>
                     @if(auth()->user()->isAdmin())
-                    <a class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                        <i class="bi bi-shield-check"></i><span>Panel admin</span>
-                    </a>
                     <a class="sidebar-link {{ request()->routeIs('admin.model') ? 'active' : '' }}" href="{{ route('admin.model') }}">
                         <i class="bi bi-diagram-3"></i><span>Model fuzzy</span>
                     </a>
                     @endif
+                    <a class="sidebar-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
+                        <i class="bi bi-person-gear"></i><span>Profil</span>
+                    </a>
                 </nav>
                 <div class="sidebar-bottom">
                     @unless(auth()->user()->isAdmin())
@@ -239,7 +303,7 @@
                     @endunless
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button class="sidebar-logout" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Keluar dari akun</button>
+                        <button class="sidebar-logout" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Keluar</button>
                     </form>
                 </div>
             </div>

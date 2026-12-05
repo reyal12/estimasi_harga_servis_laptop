@@ -38,7 +38,13 @@ Buat/segarkan akun demo dengan `php artisan db:seed`. Jangan gunakan kredensial 
 
 - `app/Services/FuzzyEstimationService.php`: fuzzifikasi, aturan Mamdani, agregasi MAX, dan centroid.
 - `config/fuzzy_params.json`: semesta variabel, himpunan fuzzy, serta 27 aturan.
-- `resources/views/estimasi/_charts.blade.php`: grafik fungsi keanggotaan dan agregasi output menggunakan JavaScript.
+- `resources/views/admin/`: panel monitoring dan dokumentasi model fuzzy untuk admin.
+- `resources/views/pengguna/`: dashboard dan halaman alur estimasi pelanggan.
+- `resources/views/shared/fuzzy/`: grafik dan rincian fuzzy yang dipakai halaman hasil maupun riwayat.
+- `resources/views/admin/profile/` dan `resources/views/pengguna/profile/`: entry halaman profil sesuai role.
+- `resources/views/shared/profile/`: form profil bersama agar markup tidak diduplikasi.
+- `resources/views/riwayat/`: riwayat yang digunakan kedua role.
+- `resources/views/layouts/` dan `resources/views/auth/`: layout bersama serta autentikasi.
 
 Pengujian dapat dijalankan dengan `php artisan test`.
 

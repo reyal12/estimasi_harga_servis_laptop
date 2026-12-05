@@ -19,7 +19,11 @@ class ProfileTest extends TestCase
             ->get(route('profile.edit'))
             ->assertOk()
             ->assertSee('Dian Fitriani')
-            ->assertSee('Pengaturan akun');
+            ->assertSee('Pengaturan akun')
+            ->assertSee('Edit profil')
+            ->assertSee('id="profileInformationForm"', false)
+            ->assertSee('readonly', false)
+            ->assertSee('id="saveProfileButton" type="submit" class="btn btn-primary px-4 d-none"', false);
 
         $this->actingAs($user)
             ->put(route('profile.update'), [
@@ -33,6 +37,17 @@ class ProfileTest extends TestCase
             'name' => 'Dian Fitriani Baru',
             'email' => 'dian.updated@example.com',
         ]);
+    }
+
+    public function test_admin_profile_uses_admin_view_structure(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'name' => 'Administrator']);
+
+        $this->actingAs($admin)
+            ->get(route('profile.edit'))
+            ->assertOk()
+            ->assertSee('Administrator')
+            ->assertSee('Pengaturan akun');
     }
 
     public function test_user_can_change_password_only_with_current_password(): void

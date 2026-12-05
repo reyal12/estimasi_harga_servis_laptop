@@ -58,8 +58,8 @@
             </div>
         </div>
 
-        @include('estimasi._charts')
-        @include('estimasi._fuzzy_details')
+        @include('shared.fuzzy.charts')
+        @include('shared.fuzzy.details')
 
         <!-- Data Input -->
         <div class="card mb-4">

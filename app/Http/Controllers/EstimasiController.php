@@ -15,7 +15,7 @@ class EstimasiController extends Controller
     {
         $customerInputs = $this->fuzzy->configuration()['customer_inputs'];
 
-        return view('estimasi.form', compact('customerInputs'));
+        return view('pengguna.estimasi.form', compact('customerInputs'));
     }
 
     public function store(EstimasiRequest $request)
@@ -72,6 +72,6 @@ class EstimasiController extends Controller
 
         $fuzzyConfig = $this->fuzzy->configuration();
 
-        return view('estimasi.hasil', compact('estimasi', 'fuzzyConfig'));
+        return view('pengguna.estimasi.hasil', compact('estimasi', 'fuzzyConfig'));
     }
 }
