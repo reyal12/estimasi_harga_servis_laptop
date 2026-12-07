@@ -4,14 +4,21 @@ Aplikasi Laravel untuk memperkirakan biaya servis laptop menggunakan Fuzzy Mamda
 
 ## Menjalankan aplikasi
 
-1. Pastikan Laragon aktif dan database pada `.env` sudah tersedia.
-2. Jalankan migrasi:
+1. Salin `.env.example` menjadi `.env`:
 
    ```bash
+   cp .env.example .env
+   ```
+
+2. Buat application key dan jalankan migrasi:
+
+   ```bash
+   php artisan key:generate
    php artisan migrate
    ```
 
-3. Buka aplikasi melalui URL lokal Laragon.
+   Konfigurasi awal menggunakan SQLite di `database/database.sqlite`; jika ingin memakai PostgreSQL, sesuaikan koneksi database di `.env`.
+3. Jalankan `php artisan serve`, lalu buka `http://127.0.0.1:8000` atau URL lokal Laragon.
 
 ## Alur pengguna
 
