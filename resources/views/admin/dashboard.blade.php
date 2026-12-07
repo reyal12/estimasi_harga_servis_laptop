@@ -8,9 +8,6 @@
         <span class="eyebrow">Ringkasan sistem</span>
         <h1 class="mt-1">Dashboard administrator</h1>
         <p>Ringkasan pelanggan, estimasi, dan aktivitas terbaru pada sistem.</p>
-        <a href="{{ route('admin.model') }}" class="btn btn-accent admin-model-cta">
-            <i class="bi bi-diagram-3 me-2"></i>Tinjau model fuzzy
-        </a>
     </div>
     <div class="hero-visual" aria-hidden="true">
         <img class="hero-laptop-image" src="{{ asset('images/hero-laptop.svg') }}" alt="">

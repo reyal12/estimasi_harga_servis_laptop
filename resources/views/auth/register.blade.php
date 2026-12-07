@@ -43,15 +43,27 @@
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label fw-semibold">Password</label>
-                <input type="password" id="password" name="password"
-                       class="form-control @error('password') is-invalid @enderror"
-                       autocomplete="new-password" required>
-                @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                <div class="password-input-wrap">
+                    <input type="password" id="password" name="password"
+                           class="form-control @error('password') is-invalid @enderror"
+                           autocomplete="new-password" required>
+                    <button type="button" class="password-toggle" data-password-toggle
+                            aria-controls="password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                    @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
             </div>
             <div class="mb-4">
                 <label for="password_confirmation" class="form-label fw-semibold">Konfirmasi password</label>
-                <input type="password" id="password_confirmation" name="password_confirmation"
-                       class="form-control" autocomplete="new-password" required>
+                <div class="password-input-wrap">
+                    <input type="password" id="password_confirmation" name="password_confirmation"
+                           class="form-control" autocomplete="new-password" required>
+                    <button type="button" class="password-toggle" data-password-toggle
+                            aria-controls="password_confirmation" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
             <button type="submit" class="btn btn-primary auth-submit w-100 fw-semibold">
                 <i class="bi bi-person-check me-2"></i>Daftar

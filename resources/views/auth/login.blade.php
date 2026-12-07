@@ -25,7 +25,7 @@
             <p>Masukkan email dan kata sandi untuk melanjutkan.</p>
         </div>
 
-        <form method="POST" action="{{ route('login.store') }}">
+        <form class="auth-login-form" method="POST" action="{{ route('login.store') }}">
             @csrf
             <div class="mb-3">
                 <label for="email" class="form-label fw-semibold">Email</label>
@@ -36,9 +36,15 @@
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label fw-semibold">Password</label>
-                <input type="password" id="password" name="password"
-                       class="form-control" placeholder="Masukkan password"
-                       autocomplete="current-password" required>
+                <div class="password-input-wrap">
+                    <input type="password" id="password" name="password"
+                           class="form-control" placeholder="Masukkan password"
+                           autocomplete="current-password" required>
+                    <button type="button" class="password-toggle" data-password-toggle
+                            aria-controls="password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
             <div class="form-check mb-4">
                 <input class="form-check-input" type="checkbox" id="remember" name="remember">

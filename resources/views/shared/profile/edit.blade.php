@@ -68,6 +68,7 @@
             .profile-page-heading { margin-bottom:18px; }
             .profile-page-heading h1 { font-size:clamp(21px,2vw,25px);letter-spacing:-.4px; }
             .profile-page-heading p { margin-top:4px; }
+            .profile-info-form .form-control { font-size:14px; }
             .profile-info-form .form-control[readonly] { background:#f8fafc;color:#475569;cursor:default; }
         </style>
         @endpush
@@ -118,23 +119,41 @@
                     @method('PUT')
                     <div class="mb-3">
                         <label for="current_password" class="form-label fw-semibold">Kata sandi saat ini</label>
-                        <input type="password" id="current_password" name="current_password"
-                               class="form-control @error('current_password') is-invalid @enderror"
-                               autocomplete="current-password" required>
-                        @error('current_password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <div class="password-input-wrap">
+                            <input type="password" id="current_password" name="current_password"
+                                   class="form-control @error('current_password') is-invalid @enderror"
+                                   autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" data-password-toggle
+                                    aria-controls="current_password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                            @error('current_password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
                     </div>
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <label for="password" class="form-label fw-semibold">Kata sandi baru</label>
-                            <input type="password" id="password" name="password"
-                                   class="form-control @error('password') is-invalid @enderror"
-                                   autocomplete="new-password" required>
-                            @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <div class="password-input-wrap">
+                                <input type="password" id="password" name="password"
+                                       class="form-control @error('password') is-invalid @enderror"
+                                       autocomplete="new-password" required>
+                                <button type="button" class="password-toggle" data-password-toggle
+                                        aria-controls="password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                </button>
+                                @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <label for="password_confirmation" class="form-label fw-semibold">Konfirmasi kata sandi</label>
-                            <input type="password" id="password_confirmation" name="password_confirmation"
-                                   class="form-control" autocomplete="new-password" required>
+                            <div class="password-input-wrap">
+                                <input type="password" id="password_confirmation" name="password_confirmation"
+                                       class="form-control" autocomplete="new-password" required>
+                                <button type="button" class="password-toggle" data-password-toggle
+                                        aria-controls="password_confirmation" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <button type="submit" class="btn btn-outline-primary px-4">

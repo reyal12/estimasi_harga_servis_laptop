@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EstimasiController;
 use App\Http\Controllers\RiwayatController;
+use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProfileController;
@@ -30,6 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi.index');
 
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');

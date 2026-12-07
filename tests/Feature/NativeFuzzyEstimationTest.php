@@ -22,6 +22,7 @@ class NativeFuzzyEstimationTest extends TestCase
             ->assertSee('Laptop masih bisa dipakai')
             ->assertSee('Sebagian fungsi terganggu')
             ->assertSee('Laptop tidak bisa dipakai')
+            ->assertSee('disabled hidden', false)
             ->assertDontSee('Perkiraan Tingkat Kerusakan')
             ->assertDontSee('Perkiraan Kesulitan Perbaikan')
             ->assertSee('0,5 tahun = 6 bulan')

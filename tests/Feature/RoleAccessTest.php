@@ -32,6 +32,7 @@ class RoleAccessTest extends TestCase
             ->assertSee('<span>Profil</span>', false)
             ->assertDontSee('<span>Profil saya</span>', false)
             ->assertSee('Daftar akun')
+            ->assertDontSee('Tinjau model fuzzy')
             ->assertDontSee('Buat estimasi')
             ->assertDontSee('Estimasi baru');
     }
@@ -68,7 +69,9 @@ class RoleAccessTest extends TestCase
             ->get(route('dashboard'))
             ->assertOk()
             ->assertSee('<span>Profil</span>', false)
-            ->assertDontSee('<span>Profil saya</span>', false);
+            ->assertDontSee('<span>Profil saya</span>', false)
+            ->assertDontSee('Mulai estimasi')
+            ->assertDontSee('Lihat riwayat');
     }
 
     public function test_admin_is_limited_to_monitoring_and_cannot_create_or_delete_estimations(): void

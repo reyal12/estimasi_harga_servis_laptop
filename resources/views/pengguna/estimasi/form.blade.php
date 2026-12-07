@@ -31,7 +31,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('estimasi.store') }}" id="estimasiForm" novalidate>
+                <form method="POST" action="{{ route('estimasi.store') }}" id="estimasiForm" class="estimation-form" novalidate>
                     @csrf
                     <div class="mb-4">
                         <label for="frekuensi_keluhan" class="form-label fw-semibold">
@@ -86,7 +86,7 @@
                         </label>
                         <select id="dampak_penggunaan" name="dampak_penggunaan"
                                 class="form-select @error('dampak_penggunaan') is-invalid @enderror" required>
-                            <option value="">Pilih dampak pada penggunaan</option>
+                            <option value="" disabled hidden @selected(! old('dampak_penggunaan'))>Pilih dampak pada penggunaan</option>
                             @foreach($customerInputs['dampak_penggunaan'] as $value => $option)
                                 <option value="{{ $value }}" @selected(old('dampak_penggunaan') === $value)>{{ $option['label'] }}</option>
                             @endforeach

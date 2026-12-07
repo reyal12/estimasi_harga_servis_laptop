@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="dashboard-page">
-    <section class="hero-panel mb-4">
+    <section class="hero-panel dashboard-hero mb-4">
         <div>
             <span class="eyebrow">Analisis servis berbasis Fuzzy Mamdani</span>
             <h1>Ketahui perkiraan biaya servis sebelum ke bengkel.</h1>
@@ -12,14 +12,6 @@
             @if($user->isAdmin())
                 <span class="badge rounded-pill text-bg-dark mb-3">Anda masuk sebagai administrator</span>
             @endif
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('estimasi.form') }}" class="btn btn-accent px-4 py-2">
-                    <i class="bi bi-calculator me-2"></i>Mulai estimasi
-                </a>
-                <a href="{{ route('riwayat.index') }}" class="btn btn-outline-primary px-4 py-2">
-                    <i class="bi bi-clock-history me-2"></i>Lihat riwayat
-                </a>
-            </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
             <img class="hero-laptop-image" src="{{ asset('images/hero-laptop.svg') }}" alt="">

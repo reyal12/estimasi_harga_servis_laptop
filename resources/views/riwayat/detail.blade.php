@@ -12,15 +12,17 @@
             $textClass  = match($kategori) { 'murah'=>'text-murah','sedang'=>'text-sedang','mahal'=>'text-mahal',default=>'text-secondary' };
         @endphp
 
-        <div class="page-heading">
-            <div>
-                <span class="eyebrow">Rincian hasil fuzzy</span>
-                <h1 class="mt-1">Detail estimasi servis</h1>
-                <p>Lihat nilai input, derajat keanggotaan, aturan aktif, dan grafik agregasi hasil.</p>
+        <div class="page-heading detail-page-heading">
+            <div class="detail-heading-content">
+                <a href="{{ route('riwayat.index') }}" class="detail-back-link" aria-label="Kembali ke riwayat" title="Kembali ke riwayat">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <span class="eyebrow">Rincian hasil fuzzy</span>
+                    <h1 class="mt-1">Detail estimasi servis</h1>
+                    <p>Lihat nilai input, derajat keanggotaan, aturan aktif, dan grafik agregasi hasil.</p>
+                </div>
             </div>
-            <a href="{{ route('riwayat.index') }}" class="btn btn-outline-primary px-3 py-2">
-                <i class="bi bi-arrow-left me-1"></i>Kembali
-            </a>
         </div>
 
         <div class="card mb-4">
@@ -66,17 +68,13 @@
         @include('shared.fuzzy.charts')
         @include('shared.fuzzy.details')
 
-        <!-- Tombol -->
+        @unless(auth()->user()->isAdmin())
         <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('riwayat.index') }}" class="btn btn-outline-secondary">
-                <i class="bi bi-arrow-left me-2"></i>Kembali ke Riwayat
-            </a>
-            @unless(auth()->user()->isAdmin())
             <a href="{{ route('estimasi.form') }}" class="btn btn-primary">
                 <i class="bi bi-calculator me-2"></i>Estimasi Baru
             </a>
-            @endunless
         </div>
+        @endunless
 
     </div>
 </div>
